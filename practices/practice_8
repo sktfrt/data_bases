@@ -1,0 +1,28 @@
+-- json type
+
+drop table if exists a;
+
+create table a(
+	val1 json, -- интепретатор тупой и форматирует это в строку
+	val jsonb -- json нормально
+);
+
+insert into a values ('{ "a" : 2, "b" : "3", "c" : false, "arr" : [1, 2, 3] }'); -- в качетсве занчений любые типы данных, даже еще один json
+
+select * from a;
+
+select val->'c' from a;
+select val->>'c' from a; -- возвращает текст
+
+select val::text from a; -- умеем кастить, причем любые типы, не только джсон
+
+select val->'arr' from a;
+
+-- если переменные повторяются то беертся последнее
+
+select val @> '{"a" : 2}' from a; -- includes
+
+select val ?| array['a', 'aa'] from a;
+select val ? 'a' from a;
+
+
